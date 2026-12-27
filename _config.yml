@@ -1,0 +1,28 @@
+title: Xiaotong Xu
+description: Xiaotong Xu studies human mobility, commuting patterns across cities and how people respond to transport policies using GeoAI and causal discovery.
+url: https://xuxiaotong.github.io
+baseurl: ""
+email: xuxiaotong94@gmail.com
+scholar: "https://scholar.google.com/citations?user=abhFXfYAAAAJ&hl=zh-CN"
+cv: "" # Set to /assets/xiaotong-xu-cv.pdf when ready.
+timezone: Asia/Hong_Kong
+permalink: /blog/:year/:month/:day/:title/
+collections:
+  publications:
+    output: false
+  conferences:
+    output: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: en
+exclude:
+  - README.md
+  - MAINTENANCE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - preview.command

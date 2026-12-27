@@ -1,0 +1,1 @@
+- *26 Oct 2018* [Batch Converting CAD Files to Polygon Shapefiles with ArcPy](/2018/10/26/01利用Arcpy进行CAD转shp面文件的批处理/) (in Chinese)

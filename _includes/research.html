@@ -1,0 +1,56 @@
+<section class="wrap section" id="research" aria-label="Research">
+  {% assign papers = site.publications | sort: 'year' | reverse %}
+  {% assign meetings = site.conferences | sort: 'year' | reverse %}
+  {% assign years = papers | concat: meetings | map: 'year' | uniq | sort | reverse %}
+  <nav class="year-filter" aria-label="Filter research by year" hidden>
+    <span>Year</span>
+    <a href="/#research">All</a>
+    {% for year in years %}
+      <a id="research-{{ year }}" href="/#research-{{ year }}" data-year="{{ year }}">{{ year }}</a>
+    {% endfor %}
+  </nav>
+
+  <div class="research-results">
+    <p class="legend"><sup>*</sup> Corresponding author</p>
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title">Publications</h2>
+      <div class="publication-group">
+        <h3>Featured Publication</h3>
+        {% for paper in papers %}
+          {% if paper.featured %}{% include featured.html %}{% endif %}
+        {% endfor %}
+      </div>
+      <div class="publication-group">
+        <h3>Co-authored Publications</h3>
+        {% for paper in papers %}
+          {% unless paper.featured %}
+          <article class="citation-row" data-year="{{ paper.year }}">
+            <h4><a href="https://doi.org/{{ paper.doi }}">{{ paper.title | escape }}</a></h4>
+            <p class="authors">{% include authors.html names=paper.authors %}</p>
+            <div class="citation">{{ paper.citation | markdownify }}</div>
+          </article>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="conferences" aria-labelledby="conferences-title">
+      <h2 id="conferences-title">Conferences</h2>
+      {% for meeting in meetings %}
+        <article class="meeting" data-year="{{ meeting.year }}">
+          <header>
+            <h3>{{ meeting.title | escape }}</h3>
+            {% if meeting.award %}
+            <strong class="award">{% include icon.html name="award" %}{{ meeting.award | escape }}</strong>
+            {% endif %}
+          </header>
+          <p class="authors">
+            {% include authors.html names=meeting.authors %}
+            {% if meeting.presentation %}<span class="format">({{ meeting.presentation | escape }})</span>{% endif %}
+          </p>
+          <div class="citation">{{ meeting.content | markdownify }}</div>
+        </article>
+      {% endfor %}
+    </section>
+  </div>
+</section>

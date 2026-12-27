@@ -1,0 +1,2 @@
+{%- capture author -%}<strong>{{ site.title | escape }}</strong>{%- endcapture -%}
+{{- include.names | escape | replace: site.title, author | replace: '*', '<sup title="Corresponding author" aria-label="Corresponding author">*</sup>' -}}

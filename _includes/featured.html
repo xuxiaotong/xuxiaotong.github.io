@@ -1,0 +1,21 @@
+<article class="featured" data-year="{{ paper.year }}">
+  <figure itemscope itemtype="https://schema.org/ImageObject">
+    <img itemprop="contentUrl" src="{{ paper.figure }}" width="1900" height="1589" alt="{{ paper.figure_alt | escape }}" loading="lazy">
+    <meta itemprop="creditText" content="{{ paper.authors | remove: '*' | escape }} ({{ paper.year }})">
+    <link itemprop="isBasedOn" href="{{ paper.figure_source }}">
+    <link itemprop="license" href="{{ paper.figure_license }}">
+  </figure>
+  <div class="paper-details">
+    <h4><a href="{{ paper.article }}">{{ paper.title | escape }}</a></h4>
+    <div>
+      <p class="authors">{% include authors.html names=paper.authors %}</p>
+      <div class="citation">{{ paper.citation | markdownify }}</div>
+    </div>
+    <div class="abstract">{{ paper.content | markdownify }}</div>
+    <div class="links">
+      <a href="https://doi.org/{{ paper.doi }}">{% include icon.html name="file" %}Article</a>
+      <a href="{{ paper.dataset }}">{% include icon.html name="data" %}Data</a>
+      <a href="{{ paper.code }}">{% include icon.html name="code" %}Code</a>
+    </div>
+  </div>
+</article>

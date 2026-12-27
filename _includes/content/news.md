@@ -1,0 +1,1 @@
+- *Jul 2026* I received the **Best Poster Award** at [APTE 2026](https://www.pavement.org.sg/event-details-registration/15th-apte-2026-in-jeju-si-korea-1) for our study of community vibrancy in the era of hybrid work.

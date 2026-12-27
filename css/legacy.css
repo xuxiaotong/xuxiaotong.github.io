@@ -1,0 +1,69 @@
+/* Local styles for the archived Hexo post and its index pages. */
+:root {
+  --paper: #f3f6f9;
+  --ink: #222f3b;
+  --muted: #566677;
+  --accent: #914832;
+  --rule: #d7e0e8;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: #394652;
+  font: 1.0625rem/1.8 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+nav, main, footer, h1, header time {
+  display: block;
+  width: min(48rem, 90%);
+  margin-inline: auto;
+}
+nav, footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.2rem;
+  font-size: .925rem;
+}
+nav a, footer a { padding-block: .65rem; }
+nav a:first-child { margin-right: auto; }
+nav a:first-child img { display: block; width: clamp(44px, 9vw, 68px); height: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .14em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+header {
+  padding-block: clamp(2rem, 7vw, 5rem);
+  margin-bottom: 2rem;
+  background-color: var(--ink);
+  background-image: linear-gradient(#222f3bb8, #222f3bcf), url("../img/4.jpg");
+  background-position: center;
+  background-size: cover;
+  color: var(--paper);
+}
+h1 { margin-block: 0; font-size: clamp(1.5rem, 4vw, 2.25rem); }
+h1, h2, h3 { line-height: 1.45; }
+h2, h3 { color: var(--ink); margin-bottom: .5rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.125rem; }
+header time { margin-top: .75rem; }
+main time, footer { color: var(--muted); }
+footer { margin-block: 3rem 1.5rem; border-top: 1px solid var(--rule); }
+footer small { margin-left: auto; }
+p { margin-block: .5rem; }
+blockquote { margin-inline: 0; border-left: 3px solid var(--rule); }
+ul { padding-inline-start: 1.75rem; }
+.headerlink::before { content: "#"; margin-right: .45em; font-weight: 400; }
+figure.highlight {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  overflow-x: auto;
+  background: #e5ecf2;
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+  overflow-wrap: normal;
+}
+pre { margin: 0; font: .875rem/1.7 Menlo, Consolas, monospace; }
+.gutter { color: var(--muted); text-align: right; padding-right: 1rem; user-select: none; }
+.keyword { color: #733e50; }
+.string, .number { color: var(--accent); }
+.comment { color: var(--muted); }
